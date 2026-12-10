@@ -32,6 +32,21 @@ Standard C primitive types (`int`, `long long`) are bounded by fixed bit widths 
 
 ---
 
+## Time & Space Complexity Analysis
+
+Where $N$ and $M$ represent the number of decimal digits in Operand 1 and Operand 2 respectively:
+
+| Operation | Time Complexity | Space Complexity | Implementation Notes |
+| :--- | :--- | :--- | :--- |
+| **List Creation (`create_list`)** | $O(N)$ | $O(N)$ | Single pass parsing ASCII digits via $O(1)$ `insert_last()` |
+| **Magnitude Compare (`compare_list`)** | $O(N)$ | $O(1)$ | Compares node counts first, then MSD-to-LSD digits |
+| **Addition (`addition`)** | $O(\max(N, M))$ | $O(\max(N, M))$ | Simultaneous tail-to-head traversal with carry propagation |
+| **Subtraction (`subtraction`)** | $O(\max(N, M))$ | $O(\max(N, M))$ | Magnitude-ordered borrow traversal + leading-zero cleanup |
+| **Multiplication (`multiplication`)** | $O(N \times M)$ | $O(N + M)$ | Partial product generation per multiplier digit with positional shifts |
+| **Division (`division`)** | $O(Q \times N)$ | $O(N)$ | Iterative magnitude comparison and repeated subtraction ($Q$ = quotient value) |
+
+---
+
 ## File Architecture Tree
 
 ```text
